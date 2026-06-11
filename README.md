@@ -46,39 +46,18 @@ A premium, modern Flutter fitness and wellness tracking application designed to 
 
 ---
 
-## 🚀 Setup & Installation
+## ⚡ State Management (Riverpod)
+The application leverages `flutter_riverpod` for high-performance, reactive state management. The architecture is clean, decoupled, and updates reactively as data changes:
+* **profileProvider**: Manages demographic profiles and handles BMR/stride-length calculations.
+* **goalsProvider**: Handles loading, caching, and editing daily targets.
+* **activityLogsProvider**: Stream-based provider that syncs today's logs in real-time from Firestore.
+* **dashboardStatsProvider**: Automatically derives today's summary stats, step distance, and calculates active streaks.
 
-### Prerequisites
-* Flutter SDK (3.11.1+ recommended)
-* Android Studio / Xcode
+---
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/AREEBA-13/ApexcifyTechnologys_-Fitness-Tracker.git
-cd ApexcifyTechnologys_-Fitness-Tracker
-```
-
-### 2. Install dependencies
-```bash
-flutter pub get
-```
-
-### 3. Configure Firebase
-Since the database uses anonymous device-based IDs, you need to link your own Firebase project to persist data:
-1. Run `flutterfire configure` in the project root.
-2. Select your Firebase project (or create a new one).
-3. Ensure Android & iOS targets are selected to generate configuration files.
-
-### 4. Generate App Launcher Icons
-To generate the custom app launcher icon:
-```bash
-dart run flutter_launcher_icons
-```
-
-### 5. Build and Run the App
-```bash
-flutter run
-```
+## 📦 Release APK
+The compiled release APK is published directly inside the repository for easy installation and testing on physical Android devices.
+* **Download APK**: You can access it at [build/app/outputs/flutter-apk/app-release.apk](build/app/outputs/flutter-apk/app-release.apk).
 
 ---
 
@@ -93,3 +72,4 @@ lib/
 ├── widgets/        # Progress rings, timeline nodes, summary cards, charts
 └── main.dart       # App initialization and routing flow
 ```
+
