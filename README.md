@@ -1,17 +1,95 @@
-# task2
+# 🏃 Fitness Tracker
 
-A new Flutter project.
+A premium, modern Flutter fitness and wellness tracking application designed to help users log their daily activities, monitor fitness goals, and analyze weekly progress. Built with a Soft Slate aesthetic, fluid animations, and robust state management.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+### 1. 📊 Interactive Dashboard (Daily Pulse)
+* **Nested Goal Progress Rings**: Nested Apple Watch-style rings displaying Steps, Calories, and Water goal completion.
+* **Animated Summary Cards**: Core health statistics (Steps, Distance, Calories, Water) with animated count-up numbers.
+* **Timeline Feed**: Chronological vertical flow of today's logs with custom progress icons and interactive nodes.
+* **Dismissible History**: Swipe-to-delete logged entries with confirmation dialogs and tactile haptic feedback.
+* **Weekly Bar Chart**: Clean, minimalist week-to-date step analytics built with `fl_chart`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 2. 📝 Activity Logging
+* Dedicated entry sheets to log:
+  * **Steps** (converts to distance dynamically based on stride length).
+  * **Workouts** (duration, intensity levels, and custom workout types).
+  * **Calories Burned**.
+  * **Water Intake** (in ml).
+  * **Sleep Duration** (in hours).
+  * **Heart Rate** (monitors resting, normal, elevated, and high zones).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 3. 👤 Profile & Goals
+* **Demographics Settings**: Full Name, Age, Weight, and Height.
+* **BMI Calculator**: Automatic BMI calculation with colored weight category indicators (Underweight, Normal, Overweight, Obese).
+* **Target Management**: Configurable goals for daily steps, active calorie burn, and water intake.
+* **Historical logs view**: Organized historical tab to review previous logged events.
+
+### 4. 🎨 Design & Polish
+* **Soft Slate Theme**: Custom balanced theme avoiding harsh brightness or darkness—utilizes a cool grey background (`#F0F4F8`), high-contrast card blocks (`#FFFFFF`), and deep slate text (`#1E293B`).
+* **Floating Bottom Navigation Bar**: Elegant floating navigation dock with elevated shadows and soft animations.
+* **Branded Splash Screen**: Fluid scale-fade entry animation showcasing the app branding on boot.
+* **Haptics**: Tactile feedback on critical UI interactions (logging, deletes, tab switching, and pull-to-refresh).
+
+---
+
+## 🛠️ Tech Stack & Packages
+* **Framework**: Flutter (Dart)
+* **State Management**: [Riverpod (flutter_riverpod)](https://pub.dev/packages/flutter_riverpod)
+* **Database**: [Firebase Firestore (cloud_firestore)](https://pub.dev/packages/cloud_firestore)
+* **Charts**: [fl_chart](https://pub.dev/packages/fl_chart)
+* **Caching**: [shared_preferences](https://pub.dev/packages/shared_preferences)
+* **Typography**: [google_fonts](https://pub.dev/packages/google_fonts) (Poppins)
+
+---
+
+## 🚀 Setup & Installation
+
+### Prerequisites
+* Flutter SDK (3.11.1+ recommended)
+* Android Studio / Xcode
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/AREEBA-13/ApexcifyTechnologys_-Fitness-Tracker.git
+cd ApexcifyTechnologys_-Fitness-Tracker
+```
+
+### 2. Install dependencies
+```bash
+flutter pub get
+```
+
+### 3. Configure Firebase
+Since the database uses anonymous device-based IDs, you need to link your own Firebase project to persist data:
+1. Run `flutterfire configure` in the project root.
+2. Select your Firebase project (or create a new one).
+3. Ensure Android & iOS targets are selected to generate configuration files.
+
+### 4. Generate App Launcher Icons
+To generate the custom app launcher icon:
+```bash
+dart run flutter_launcher_icons
+```
+
+### 5. Build and Run the App
+```bash
+flutter run
+```
+
+---
+
+## 📂 Project Structure
+```text
+lib/
+├── models/         # UserProfile, ActivityLog, and DailyGoal data models
+├── providers/      # Riverpod providers for profile, goals, logs, and stats
+├── screens/        # Onboarding, Today (Dashboard), Log Entry, Profile, Splash
+├── services/       # Firebase service layer (anonymous UUID storage)
+├── theme/          # AppTheme configuration (Soft Slate colors)
+├── widgets/        # Progress rings, timeline nodes, summary cards, charts
+└── main.dart       # App initialization and routing flow
+```
